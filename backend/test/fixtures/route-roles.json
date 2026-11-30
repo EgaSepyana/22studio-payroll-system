@@ -367,6 +367,14 @@
     ],
     "divisi": null
   },
+  "GET /api/dashboard/production-board": {
+    "auth": "jwt",
+    "roles": [
+      "admin",
+      "owner"
+    ],
+    "divisi": null
+  },
   "GET /api/employees": {
     "auth": "jwt",
     "roles": [

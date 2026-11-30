@@ -421,6 +421,37 @@ export interface AdminDashboard {
   monthly_chart: { label: string; total: number }[]
 }
 
+export type ProductionBoardColumnKey = 'masuk' | Divisi | 'pengiriman'
+
+export interface ProductionBoardCard {
+  id: string
+  invoice_no: string
+  order_name: string
+  customer_name: string
+  jenis_category: string
+  status: OrderStatus
+  /** YYYY-MM-DD, or '' when the order has no (valid) deadline. */
+  deadline: string
+  overdue: boolean
+  /** Pieces in the order. */
+  qty: number
+  /** 0..1 — qty progress of the tasks in the column the card sits in. */
+  stage_progress: number
+  task_count: number
+  completed_task_count: number
+  needs_audit: boolean
+  /** Assignees of the unfinished tasks in this column. */
+  people: string[]
+}
+
+export interface ProductionBoardColumn {
+  key: ProductionBoardColumnKey
+  label: string
+  /** Every order in the column; `orders` holds only the first few. */
+  total: number
+  orders: ProductionBoardCard[]
+}
+
 export interface EmployeeDashboard {
   pay_source: PaySource
   income_today: number
