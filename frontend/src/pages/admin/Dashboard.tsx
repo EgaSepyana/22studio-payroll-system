@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Badge } from '@/components/ui/badge'
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'
+import { ProductionBoard } from './dashboard/ProductionBoard'
 import * as dashboardApi from '@/services/dashboardApi'
 import { formatCurrency, formatDate } from '@/utils/format'
 
@@ -104,6 +105,8 @@ export default function Dashboard() {
           </CardContent>
         </Card>
       </div>
+
+      <ProductionBoard />
 
       <Card className="mt-4 shadow-sm">
         <CardHeader>

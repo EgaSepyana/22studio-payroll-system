@@ -213,6 +213,7 @@ Admin dapat melihat kalender bulanan berisi tanggal mulai dan deadline seluruh O
 * Total Pekerjaan Hari Ini, Total Pendapatan Hari Ini
 * Total Payroll Bulan Ini
 * Aktivitas terbaru, Top produktivitas karyawan, Grafik pekerjaan bulanan
+* **Papan Produksi** (admin + owner) — kanban read-only: Order masuk → Cutting → Sablon → Jahit → Finishing → Pengiriman. Kolom dihitung dari status order dan task (tidak ada data baru): order *On Progress* berada di divisi yang sedang dikerjakan (task `in_progress`/`pending_audit`), jika belum ada, di divisi pertama yang belum selesai; *Done*/*Dikirim* di Pengiriman; *Di Ambil Costumer* tidak ditampilkan. Kartu urut deadline terdekat (merah jika lewat), maks. 20 per kolom, bisa dicari. Endpoint `GET /api/dashboard/production-board` — tanpa scope agent
 
 ## Master Data
 
