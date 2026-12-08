@@ -30,7 +30,7 @@ function BoardCard({ card, column }: { card: ProductionBoardCard; column: Produc
   const inStage = column !== 'masuk' && column !== 'pengiriman'
   return (
     <Link
-      to={`/admin/order/${card.id}`}
+      to={`/admin/orders/${card.id}`}
       className={cn(
         'bg-card hover:border-primary/40 flex flex-col gap-2 rounded-lg border p-3 text-left shadow-xs transition-colors',
         card.overdue && 'border-l-destructive border-l-2'
@@ -91,7 +91,7 @@ function BoardColumn({ column, query }: { column: ProductionBoardColumn; query: 
   const visible = query ? column.orders.filter((c) => matches(c, query)) : column.orders
   const hidden = column.total - column.orders.length
   return (
-    <section className="bg-muted/40 flex max-h-[34rem] w-72 shrink-0 flex-col gap-2 rounded-xl p-2">
+    <section className="bg-muted/40 flex h-[calc(100vh-12rem)] max-h-[56rem] min-h-[28rem] w-72 shrink-0 flex-col gap-2 rounded-xl p-2">
       <header className="flex items-center gap-2 px-2 py-1">
         <span className={cn('size-2 rounded-full', DOT[column.key])} />
         <h3 className="text-sm font-semibold">{column.label}</h3>
@@ -145,13 +145,13 @@ export function ProductionBoard() {
         {isLoading ? (
           <div className="flex gap-3 overflow-hidden">
             {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="h-64 w-72 shrink-0 rounded-xl" />
+              <Skeleton key={i} className="h-[28rem] w-72 shrink-0 rounded-xl" />
             ))}
           </div>
         ) : isError || !data ? (
           <p className="text-muted-foreground py-6 text-center text-sm">Papan produksi tidak dapat dimuat.</p>
         ) : (
-          <div className="-mx-1 flex items-start gap-3 overflow-x-auto px-1 pb-2">
+          <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2">
             {data.map((column) => (
               <BoardColumn key={column.key} column={column} query={query} />
             ))}

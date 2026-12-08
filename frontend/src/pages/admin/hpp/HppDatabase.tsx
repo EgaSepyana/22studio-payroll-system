@@ -140,9 +140,9 @@ function FabricsCard({ fabrics, onDelete }: { fabrics: HppFabric[]; onDelete: (d
           />
           <span className="text-muted-foreground text-xs whitespace-nowrap">{visible.length} bahan</span>
         </div>
-        <div className="overflow-x-auto rounded-md border">
-          <Table>
-            <TableHeader>
+        <div className="rounded-md border">
+          <Table containerClassName="h-96 overflow-y-auto">
+            <TableHeader className="bg-card sticky top-0 z-10 shadow-[0_1px_0_var(--border)]">
               <TableRow>
                 <TableHead>Bahan</TableHead>
                 <TableHead>Warna</TableHead>
